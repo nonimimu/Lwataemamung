@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinkjulieland Payment - Glassmorphism Edition</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15); /* สีขาวโปร่งแสง */
+            --glass-border: rgba(255, 255, 255, 0.4); /* เส้นขอบขาวโปร่งแสง */
+            --neon-glow: 0 0 25px rgba(165, 243, 252, 0.6); /* สีฟ้าอ่อน */
+            --primary-text: #7a5743; /* สีน้ำตาลเข้ม */
+            --accent-pink: #f472b6; /* สีชมพูเข้ม */
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            /* พื้นหลังไล่ระดับสีพาสเทล Y2K */
+            background: linear-gradient(135deg, #fee2e2 0%, #fbcfe8 50%, #e9d5ff 100%);
+            min-height: screen;
+        }
+
+        /* สไตล์ Glassmorphism การ์ดหลัก */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px; /* Extra Rounded */
+            border: 1px solid var(--glass-border);
+            border-top: 2px solid rgba(255, 255, 255, 0.8); /* เส้นขอบบนเงา */
+            box-shadow: var(--neon-glow), 0 8px 32px rgba(0, 0, 0, 0.05); /* Neon Glow รอบการ์ด */
+            color: var(--primary-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* เงาไฮไลท์ด้านบนเพื่อความเงา */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            /* Glossy Gradient ซ้อนกัน */
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        .neo-button {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neo-button:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(244, 114, 182, 0.4);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pink: {
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4 text-brown-500 relative">
+
+        <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 bg-cyan-400 text-white px-8 py-3 rounded-full shadow-lg transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none z-50 flex items-center gap-2 font-medium text-sm border border-cyan-200">
+        ✔ คัดลอกสำเร็จแล้วน้า!
+    </div>
+
+        <div class="relative z-10 mb-8 flex items-center justify-center gap-2 mt-4 text-brown-600 bg-white/20 p-3 px-6 rounded-full backdrop-blur-sm border border-white/30 box-shadow: 0 0 15px rgba(251, 207, 232, 0.4)">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 text-accent-pink">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9.563C9 9.252 9.252 9 9.563 9h4.874c.311 0 .563.252.563.563v4.874c0 .311-.252.563-.563.563H9.564A.562.562 0 019 14.437V9.564z" />
+        </svg>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-wide">
+            Pinkjulieland Payment
+        </h1>
+    </div>
+
+        <div class="max-w-md w-full relative z-10 space-y-6">
+        
+                <div class="glass-card p-2 border border-pink-200">
+            <img src="https://placehold.co/600x600/ffe4e6/be123c?text=บัญชี+Pinkjulie+Land" alt="บัญชี Pinkjulie Land" class="w-full h-auto object-cover rounded-[30px]" onerror="this.src='https://placehold.co/600x600/ffe4e6/be123c?text=บัญชี+Pinkjulie+Land'">
+        </div>
+
+                <div class="glass-card px-6 pb-8 pt-8">
+            <div class="space-y-6 relative z-10 text-center">
+                
+                                <div class="space-y-4">
+                    <p class="text-[15px] leading-relaxed font-medium">
+                        เลขบัญชีตามนี้เลยคับคนสวย 
+                        <br>ชื่อบัญชี <span class="font-bold text-accent-pink">อนุสรา</span> เท่านั้นน้า!!
+                        <br><span class="text-[13px] font-normal mt-1 block">ไม่มีบัญชีอื่นค่ะ Save รูปไปสแกนได้เลยนะคะ</span>
+                    </p>
+                    
+                    <div class="bg-white/40 text-brown-600 rounded-[20px] p-4 text-[13px] inline-flex items-start gap-2 border border-white/50 shadow-sm backdrop-blur-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-accent-pink flex-shrink-0 mt-0.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm5.938 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                        <div class="text-left leading-relaxed">
+                            ซื้อกู้ดโน้ตสามารถโอนทิ้งไว้ได้เลยค่ะ<br>
+                            <span>โอนแล้วแปะสลิปให้จูด้วยน้า</span>
+                        </div>
+                    </div>
+                </div>
+
+                                <div class="space-y-4 pt-2 border-t border-dashed border-pink-300/60">
+                    
+                                        <div class="bg-white/40 rounded-[20px] p-4 flex items-center justify-between border border-green-100 shadow-sm transition-all backdrop-blur-sm relative mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100/70 rounded-full flex items-center justify-center text-green-700 font-bold text-lg border border-green-200">
+                                K+
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-medium mb-0.5">กสิกรไทย (อนุสรา)</div>
+                                <div class="font-bold tracking-wider text-base">2221396513</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('2221396513', this)" class="neo-button text-accent-pink text-[12px] font-semibold px-5 py-2.5 rounded-full flex items-center gap-1">
+                            คัดลอก
+                        </button>
+                    </div>
+
+                                        <div class="bg-white/40 rounded-[20px] p-4 flex items-center justify-between border border-orange-100 shadow-sm transition-all backdrop-blur-sm relative">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100/70 rounded-full flex items-center justify-center text-orange-600 font-bold text-lg border border-orange-200">
+                                W
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-medium mb-0.5">วอเลท (อนุสรา)</div>
+                                <div class="font-bold tracking-wider text-orange-600 text-base">0943947154</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('0943947154', this)" class="neo-button text-accent-pink text-[12px] font-semibold px-5 py-2.5 rounded-full flex items-center gap-1">
+                            คัดลอก
+                        </button>
+                    </div>
+                    <div class="text-center text-[11px] text-brown-400 font-medium">
+                        * ทรูมันนี่วอเลท รบกวนบวกค่าธรรมเนียม +2 บาทนะคะ *
+                    </div>
+                </div>
+
+                                <div class="mt-4 pt-4 text-center flex items-center justify-center gap-1.5 text-[11px] text-brown-400 border-t border-dashed border-pink-300/60">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-accent-pink">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                    ปกติแล้วจะตอบกลับไม่เกิน 5 นาที
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyText(text, buttonElement) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                
+                showToast();
+
+                const originalHtml = buttonElement.innerHTML;
+                buttonElement.innerHTML = '✔ สำเร็จ';
+                buttonElement.classList.add('bg-cyan-100/70', 'text-cyan-700', 'border-cyan-300');
+                
+                setTimeout(() => {
+                    buttonElement.innerHTML = originalHtml;
+                    buttonElement.classList.remove('bg-cyan-100/70', 'text-cyan-700', 'border-cyan-300');
+                }, 2000);
+
+            } catch (err) {
+                console.error('ไม่สามารถคัดลอกได้:', err);
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.
